@@ -32,7 +32,7 @@ void updateVolumeStateMachine(int pressed, bool isUpButton, VolumeButtonState& b
 /* Detects a button press and moves on to pressed */
 void volumeStateMachineIDLE(int pressed, bool isUpButton, unsigned long now, VolumeButtonState& button) {
 	if (pressed) {
-			Serial.println("IDLE");
+			// Serial.println("IDLE");
 			button.state = VolumeState::PRESSED;
 			button.pressStart = now;
 			button.lastRepeat = now;
@@ -41,7 +41,7 @@ void volumeStateMachineIDLE(int pressed, bool isUpButton, unsigned long now, Vol
 
 /* Detects short presses, or moves to wait for double */
 void volumeStateMachinePRESSED(int pressed, bool isUpButton, unsigned long now, VolumeButtonState& button) {
-	Serial.println("PRESSED");
+	// Serial.println("PRESSED");
 	if (!pressed) {
 		unsigned long duration = now - button.pressStart;
 
@@ -65,7 +65,7 @@ void volumeStateMachinePRESSED(int pressed, bool isUpButton, unsigned long now, 
 
 /* Executes HELD state code and just moves back to idle */
 void volumeStateMachineHELD(int pressed, bool isUpButton, unsigned long now, VolumeButtonState& button) {
-	Serial.println("HELD");
+	// Serial.println("HELD");
 	if (isUpButton) { handleVolumeUpButtonHeld(); }
 	else { handleVolumeDownButtonHeld(); }
 

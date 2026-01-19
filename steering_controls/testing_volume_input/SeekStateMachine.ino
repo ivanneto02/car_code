@@ -32,7 +32,7 @@ void updateSeekStateMachine(int pressed, bool isUpButton, SeekButtonState& butto
 /* Detects a button press and moves on to pressed */
 void seekStateMachineIDLE(int pressed, bool isUpButton, unsigned long now, SeekButtonState& button) {
 	if (pressed) {
-			Serial.println("IDLE");
+			// Serial.println("IDLE");
 			button.state = SeekState::PRESSED;
 			button.pressStart = now;
 			button.lastRepeat = now;
@@ -41,7 +41,7 @@ void seekStateMachineIDLE(int pressed, bool isUpButton, unsigned long now, SeekB
 
 /* Detects short presses, or moves to wait for double */
 void seekStateMachinePRESSED(int pressed, bool isUpButton, unsigned long now, SeekButtonState& button) {
-	Serial.println("PRESSED");
+	// Serial.println("PRESSED");
 	if (!pressed) {
 		unsigned long duration = now - button.pressStart;
 
@@ -65,7 +65,7 @@ void seekStateMachinePRESSED(int pressed, bool isUpButton, unsigned long now, Se
 
 /* Executes HELD state code and just moves back to idle */
 void seekStateMachineHELD(int pressed, bool isUpButton, unsigned long now, SeekButtonState& button) {
-	Serial.println("HELD");
+	// Serial.println("HELD");
 	if (isUpButton) { handleSeekUpButtonHeld(); }
 	else { handleSeekDownButtonHeld(); }
 

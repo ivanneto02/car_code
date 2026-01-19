@@ -2,6 +2,7 @@
 #include "VolumeButtonState.h"
 #include "SeekState.h"
 #include "SeekButtonState.h"
+#include "PotentiometerControl.h"
 
 // Setup function prototypes
 int readVolumeUpButton();
@@ -26,6 +27,9 @@ void setup() {
 	pinMode(5, INPUT_PULLUP);
 	pinMode(LED_BUILTIN, OUTPUT);
 	Serial.begin(9600);
+
+	// set resistances[8] variable
+	setResistances();
 
 	// TODO: maybe setup VolumeStateMachine here?
 }

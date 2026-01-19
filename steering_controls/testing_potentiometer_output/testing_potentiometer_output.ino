@@ -25,6 +25,7 @@ void setup() {
 	// set wiper to lowest position
 	for (int i = 0; i < 100; i++) {
 		moveWiperArm(false); // move down
+		delay(2);
 	}
 
 	goingUp = true; // whether UD is set to HIGH or LOW
